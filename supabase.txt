@@ -1,0 +1,3 @@
+SUPABASE_ANON_KEY- eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVscWlvYmh2cm1qanljdnVocm1mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgzMDY0OTYsImV4cCI6MjA3Mzg4MjQ5Nn0.pOC4VNty-S6ofOnUDnu6ZvUnIyzGO1v6jsrZ9bYk5kI
+
+SUPABASE_URL-  https://elqiobhvrmjjycvuhrmf.supabase.co

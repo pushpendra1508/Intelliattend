@@ -1,0 +1,28 @@
+[2025-09-19 11:55:49] [INFO] Starting full system diagnostic...
+[2025-09-19 11:55:49] [INFO] System Info: {
+  "cpu_percent": 25.4,
+  "memory_percent": 39.9,
+  "disk_percent": 41.5,
+  "python_version": "3.13.2",
+  "platform": "win32"
+}
+[2025-09-19 11:55:51] [INFO] Camera: Camera is working properly
+[2025-09-19 11:55:52] [INFO] Dependency opencv-python: OK
+[2025-09-19 11:55:52] [INFO] Dependency numpy: OK
+[2025-09-19 11:55:52] [INFO] Dependency PIL: OK
+[2025-09-19 11:55:52] [INFO] Dependency flask: OK
+[2025-09-19 11:55:52] [INFO] Dependency mtcnn: MISSING
+[2025-09-19 11:55:52] [INFO] Directory data: EXISTS
+[2025-09-19 11:55:52] [INFO] Directory data/classifiers: EXISTS
+[2025-09-19 11:55:52] [INFO] Directory data/demo_users: EXISTS
+[2025-09-19 11:55:52] [INFO] Directory templates: EXISTS
+[2025-09-19 11:55:52] [INFO] Directory logs: EXISTS
+[2025-09-19 11:55:52] [INFO] File app-gui.py: EXISTS
+[2025-09-19 11:55:52] [INFO] File web_app.py: EXISTS
+[2025-09-19 11:55:52] [INFO] File Detector.py: EXISTS
+[2025-09-19 11:55:52] [INFO] File create_classifier.py: EXISTS
+[2025-09-19 11:55:52] [INFO] File create_dataset.py: EXISTS
+[2025-09-19 11:55:52] [INFO] File requirements.txt: EXISTS
+[2025-09-19 11:55:52] [INFO] File data/haarcascade_frontalface_default.xml: EXISTS
+[2025-09-19 11:55:57] [INFO] Web Server: Web server not responding
+[2025-09-19 11:55:57] [INFO] Diagnostic complete: 17/19 checks passed

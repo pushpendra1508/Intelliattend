@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:5.0
+    container_name: intelliattend-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+      MONGO_INITDB_DATABASE: intelliattend
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - intelliattend-network
+
+  face-recognition-api:
+    build:
+      context: ./face_recognition_api
+      dockerfile: Dockerfile
+    container_name: intelliattend-face-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - face_data:/app/data
+    environment:
+      - FLASK_ENV=production
+    networks:
+      - intelliattend-network
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: intelliattend-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://admin:password@mongodb:27017/intelliattend?authSource=admin
+      - FACE_RECOGNITION_API_URL=http://face-recognition-api:8000
+      - JWT_SECRET=your-super-secret-jwt-key-here
+      - GOOGLE_MAPS_API_KEY=AIzaSyAE-oDflF3zlg6OeZLWEqXX7tIGEgdInmw
+      - GOOGLE_MEET_API_KEY=AIzaSyB2T3U9Pj_sVKO373orHNkrntk_orPWCM0
+    depends_on:
+      - mongodb
+      - face-recognition-api
+    networks:
+      - intelliattend-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: intelliattend-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_API_URL=http://localhost:5000/api
+    depends_on:
+      - backend
+    networks:
+      - intelliattend-network
+
+volumes:
+  mongodb_data:
+  face_data:
+
+networks:
+  intelliattend-network:
+    driver: bridge

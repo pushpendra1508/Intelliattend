@@ -1,0 +1,7 @@
+opencv-python==4.8.1.78
+opencv-contrib-python==4.8.1.78
+Pillow>=11.0.0
+h5py>=3.12.0
+imutils==0.5.3
+numpy==1.26.4
+

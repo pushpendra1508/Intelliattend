@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition System - Integrated Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #263942 0%, #4a6741 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .content {
+            padding: 30px;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .btn {
+            background: #263942;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #1a2a32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎭 Face Recognition System - Integrated Dashboard</h1>
+            <p>Advanced AI-powered face detection and recognition with React frontend</p>
+        </div>
+        
+        <div class="content">
+            <div class="status" id="status">
+                Loading system status...
+            </div>
+            
+            <h2>System Features</h2>
+            <ul>
+                <li>✅ React-based Modern UI</li>
+                <li>✅ Face Detection & Recognition</li>
+                <li>✅ User Management System</li>
+                <li>✅ Attendance Tracking</li>
+                <li>✅ Real-time Monitoring</li>
+                <li>✅ Multi-role Dashboards</li>
+            </ul>
+            
+            <h2>Quick Actions</h2>
+            <button class="btn" onclick="checkStatus()">Check Status</button>
+            <button class="btn" onclick="openReactApp()">Open React App</button>
+            <button class="btn" onclick="openDesktopGUI()">Open Desktop GUI</button>
+        </div>
+    </div>
+
+    <script>
+        function checkStatus() {
+            fetch('/api/status')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('status').innerHTML = 
+                        'System Status: ' + (data.is_running ? 'Running' : 'Stopped') + 
+                        '<br>Current User: ' + (data.current_user || 'None') +
+                        '<br>Last Activity: ' + (data.last_activity || 'None');
+                });
+        }
+        
+        function openReactApp() {
+            window.open('/', '_blank');
+        }
+        
+        function openDesktopGUI() {
+            alert('Desktop GUI should be running separately. Check your taskbar for the Face Recognition application.');
+        }
+        
+        // Check status on load
+        checkStatus();
+    </script>
+</body>
+</html>
